@@ -1,0 +1,326 @@
+/* Reset CSS dasar */
+:root {
+    --primary-color: #2563eb; /* Biru Modern */
+    --secondary-color: #1e40af; /* Biru Gelap */
+    --accent-color: #f59e0b; /* Kuning/Oranye */
+    --danger-color: #dc2626; /* Merah */
+    --success-color: #16a34a; /* Hijau */
+    --light-bg: #f3f4f6;
+    --white: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: var(--secondary-color);
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 0 15px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    line-height: 60px; /* Vertikal center */
+    display: inline-block;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--white);
+    background-color: rgba(255,255,255,0.1);
+}
+
+.nav-links a.logout {
+    background-color: var(--danger-color);
+    padding: 5px 15px;
+    border-radius: 4px;
+    margin-left: 10px;
+    color: white;
+    line-height: normal; /* Override line-height */
+}
+
+/* --- TAMBAHAN KHUSUS PELANGGAN --- */
+
+/* 1. Hero Section (Banner Atas) */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 40px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hero-section h1 { margin: 0 0 10px 0; font-size: 2rem; }
+.hero-section p { margin: 0 0 20px 0; opacity: 0.9; }
+
+/* 2. Input Pencarian Besar */
+.search-box {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.search-box:focus { outline: none; box-shadow: 0 0 0 4px rgba(255,255,255,0.3); }
+
+/* 3. Grid Tiket yang Lebih Rapi (FIXED) */
+.ticket-grid {
+    display: grid;
+    /* Saya turunkan ke 220px agar muat 4 kartu di laptop standar */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+}
+
+/* 4. Desain Kartu Tiket */
+.ticket-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Agar tinggi kartu sama rata */
+}
+
+.ticket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.ticket-header {
+    background-color: #f8fafc;
+    padding: 15px;
+    border-bottom: 1px dashed #cbd5e1;
+    text-align: center;
+}
+
+.ticket-header h3 { 
+    margin: 0; 
+    color: var(--primary-color); 
+    font-size: 1.1rem; 
+}
+
+.ticket-body { padding: 20px; flex: 1; }
+
+.ticket-info {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.ticket-price {
+    font-size: 1.3rem; 
+    font-weight: bold;
+    color: var(--success-color);
+    margin: 15px 0;
+    text-align: center;
+}
+
+.stock-label {
+    background: #e0f2fe;
+    color: #0284c7;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* --- CONTAINER & CARD (FIXED) --- */
+.container {
+    max-width: 1300px; /* Saya lebarkan jadi 1300px */
+    width: 95%; /* Tambahan agar tidak mepet di layar kecil */
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1; 
+}
+
+.card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+}
+
+.card h2 { margin-top: 0; color: var(--secondary-color); }
+.card p { color: var(--text-light); line-height: 1.6; }
+
+/* --- TOMBOL (BUTTONS) --- */
+.btn-login, button, input[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+.btn-login:hover { background-color: var(--secondary-color); }
+button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+/* --- FORM INPUT --- */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-dark); }
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+.form-group input:focus { border-color: var(--primary-color); outline: none; }
+
+/* --- TABEL --- */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+table th, table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+table th { background-color: #f8fafc; font-weight: 600; color: var(--text-dark); }
+table tr:hover { background-color: #f9fafb; }
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--white);
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    margin-top: auto; /* Sticky footer trick */
+}
+
+/* --- HALAMAN LOGIN & REGISTER KHUSUS --- */
+.login-wrapper {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Animasi Masuk Halus */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.login-card h2 {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.login-card p {
+    color: var(--text-light);
+    margin-top: 5px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.input-icon-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background-color: #f9fafb;
+    box-sizing: border-box; /* Agar padding tidak melebar */
+}
+
+.login-input:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+}
+
+.btn-full:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(37, 99, 235, 0.4);
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: var(--danger-color);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+}
